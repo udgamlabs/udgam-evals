@@ -1,8 +1,10 @@
 ![Udgam Evals · Udgam Labs](./assets/banner.png)
 
-**UDGAM LABS** · Evaluation code · Two contamination-free tests for small language models
-
 # Udgam Evals
+
+Two contamination-free tests for small language models, and the code to score any model on them.
+
+[udgamlabs.com](https://udgamlabs.com) · [Hugging Face: Fresh Text](https://huggingface.co/datasets/udgamlabs/fresh-text-2026-10) · [Hugging Face: Udgam Probe Suite](https://huggingface.co/datasets/udgamlabs/udgam-probes)
 
 Two small tests for language models of roughly 50M to 400M parameters, and the code to score any Hugging Face causal
 language model on them. At this size many public benchmarks sit close to chance, and their questions may have leaked
@@ -131,4 +133,10 @@ The code is Apache-2.0 (see [LICENSE](LICENSE)). The datasets have their own lic
 
 ---
 
-**About Udgam Labs.** Udgam Labs is an independent AI research lab. We work from first principles: before we build, we understand why things work, whether we are training a model, fine-tuning one or applying AI to a new problem. Udgam (उद्गम) is Sanskrit for origin. [udgamlabs.com](https://udgamlabs.com)
+## About Udgam Labs
+
+Udgam Labs is an independent AI research lab. We work from first principles: before we build, we understand why things work, whether we are training a model, fine-tuning one or applying AI to a new problem. Today we build free, open and useful AI models, and we publish them with honest numbers and a plain account of where each one falls short. Udgam (उद्गम) is Sanskrit for origin.
+
+[udgamlabs.com](https://udgamlabs.com)
+
+Udgam Labs · AI research from first principles
