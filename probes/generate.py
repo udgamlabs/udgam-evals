@@ -91,7 +91,7 @@ def g_units(rng, lvl):
         # A fractional h only gives a whole answer when its fractional part's
         # denominator divides f; days/weeks (f=7) has no such denominator among
         # these candidates, so it falls back to an integer h like level 1.
-        denoms = [d for d in (2, 3, 4, 5, 6, 8, 10, 12) if f % d == 0]
+        denoms = [d for d in (2, 4, 5, 8, 10) if f % d == 0]
         denom = 2 if lvl == 2 and 2 in denoms else (rng.choice(denoms) if lvl == 3 and denoms else None)
         if denom is None:
             h = rng.randint(2, 12)
