@@ -11,7 +11,7 @@ FRONTIER (at or below chance for every model of 400M parameters or fewer that we
   days, order
 Not used: count (letter counting; small models' accuracy matched how often the answer was "1").
 
-The published set is exactly:
+The published set is exactly this command at commit 90ec517 (unit conversion was fixed later, which changes the output):
   python probes/generate.py core.jsonl --types core --per 100 --seed 2026
 
   python probes/generate.py OUT.jsonl [--types core|frontier|all] [--per 100] [--seed 2026]
@@ -87,11 +87,18 @@ def g_units(rng, lvl):
     small, big, f = rng.choice(UNITS)
     if lvl == 1:
         h = rng.randint(2, 12); q = f"How many {small} are in {h} {big}?"; ans = h * f
-    elif lvl == 2:
-        h = rng.randint(2, 12) + 0.5; q = f"How many {small} are in {h} {big}?"; ans = int(h * f)
     else:
-        km = rng.randint(2, 30); q = f"How many metres are in {km}.{rng.randint(1,9)} kilometres?"
-        ans = int(round(float(q.split(" in ")[1].split(" ")[0]) * 1000))
+        # A fractional h only gives a whole answer when its fractional part's
+        # denominator divides f; days/weeks (f=7) has no such denominator among
+        # these candidates, so it falls back to an integer h like level 1.
+        denoms = [d for d in (2, 4, 5, 8, 10) if f % d == 0]
+        denom = 2 if lvl == 2 and 2 in denoms else (rng.choice(denoms) if lvl == 3 and denoms else None)
+        if denom is None:
+            h = rng.randint(2, 12)
+        else:
+            whole = rng.randint(2, 12) if lvl == 2 else rng.randint(2, 30)
+            h = whole + rng.randint(1, denom - 1) / denom
+        q = f"How many {small} are in {h} {big}?"; ans = round(h * f)
     return f"Question: {q}\nAnswer:", fmt(ans), [fmt(int(x)) for x in num_distractors(rng, ans)]
 
 
