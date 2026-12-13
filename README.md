@@ -74,7 +74,7 @@ Tested with Python 3.12, PyTorch 2.14 and Transformers 5.19.
 | [`probes/score.py`](probes/score.py) | Accuracy. For each question, the log-probability of each choice after the prompt; the most likely choice is the model's answer. |
 | [`compare.py`](compare.py) | Paired bootstrap: resamples the shared documents or items 4,000 times and reports the 95% interval of the difference between two models. If it excludes zero, the gap is unlikely to be luck. |
 | [`fresh_text/build.py`](fresh_text/build.py) | Builds a fresh-text set from the public Wikipedia and arXiv APIs, then re-checks every Wikipedia page and drops pages deleted since or tagged by editors as suspected AI-generated text. |
-| [`probes/generate.py`](probes/generate.py) | Generates probe questions. `--types core --per 100 --seed 2026` reproduces the published 2,000 items exactly. |
+| [`probes/generate.py`](probes/generate.py) | Generates probe questions. At commit `90ec517`, `--types core --per 100 --seed 2026` reproduces the published 2,000 items exactly; later versions do not (see below). |
 
 ## Where it falls short
 
@@ -88,12 +88,13 @@ Tested with Python 3.12, PyTorch 2.14 and Transformers 5.19.
 - **Settings matter.** Context length, the BOS token and numeric precision change bits per byte; likelihood scoring
   can put a model below chance on a question type. Compare models only under the same settings.
 - **Probe levels are not a difficulty scale,** and one block (unit conversion, level 3) is answered correctly by every
-  model we tested. Report the overall probe score; the dataset page has the per-type details. Level 3's generator
-  used a hardcoded unit pair instead of the sampled one, which narrowed that block's question variety; the published
-  2,000-item set predates the fix, so a regenerated set will differ for level 3 specifically. Levels 2 and 3 also
-  used to silently round a non-whole true answer to the nearest whole number (about 1 in 5 generated questions),
-  so some of those questions in the published set have a ground-truth answer that does not match the stated units
-  exactly; a regenerated set will differ there too.
+  model we tested. Report the overall probe score; the dataset page has the per-type details.
+- **The generator no longer reproduces the published set.** Unit conversion was fixed after publication: level 3 used
+  a hardcoded unit pair, and levels 2 and 3 rounded answers that were not whole. All types draw from one random
+  sequence, so with `--seed 2026` the fix also changes every sequence, word-problem and syllogism question: 1,036 of
+  the 2,000 items differ and the set comes out at 1,999. The published set on Hugging Face is unchanged, and scores
+  are measured on that file. To make it again exactly, run the generator at commit `90ec517`. In the published set,
+  10 level 2 questions ("days in N.5 weeks") have an answer half a day off.
 - **Small models only so far.** We have measured five models between 90M and 384M parameters, two of them our own.
   We have not checked how either test behaves for much larger models.
 

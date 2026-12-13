@@ -11,7 +11,7 @@ FRONTIER (at or below chance for every model of 400M parameters or fewer that we
   days, order
 Not used: count (letter counting; small models' accuracy matched how often the answer was "1").
 
-The published set is exactly:
+The published set is exactly this command at commit 90ec517 (unit conversion was fixed later, which changes the output):
   python probes/generate.py core.jsonl --types core --per 100 --seed 2026
 
   python probes/generate.py OUT.jsonl [--types core|frontier|all] [--per 100] [--seed 2026]
